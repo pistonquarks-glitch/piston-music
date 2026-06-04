@@ -1,0 +1,21 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Binaries and large files
+*.exe
+*.zip
+*.apk
+PistonMusicServer.exe
+
+# Android local configuration
+android/local.properties
+android/app/build/
+android/.gradle/
+android/build/
+.gradle/
