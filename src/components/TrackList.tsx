@@ -21,10 +21,10 @@ export function TrackList({ tracks, currentTrackId, onPlay, playlists, onAddToPl
     <div className="grid grid-cols-1 gap-2">
       <div className="grid grid-cols-12 px-4 py-2 text-[10px] font-mono text-cyber-blue/50 uppercase tracking-widest border-b border-cyber-blue/10">
         <div className="col-span-1">#</div>
-        <div className="col-span-4">Title</div>
-        <div className="col-span-3">Artist</div>
-        <div className="col-span-2">Origin</div>
-        <div className="col-span-2 text-right">Actions</div>
+        <div className="col-span-7 sm:col-span-4">Title</div>
+        <div className="col-span-3 hidden sm:block">Artist</div>
+        <div className="col-span-2 hidden md:block">Origin</div>
+        <div className="col-span-4 sm:col-span-2 text-right">Actions</div>
       </div>
       {tracks.map((track, idx) => (
         <motion.div 
@@ -36,19 +36,21 @@ export function TrackList({ tracks, currentTrackId, onPlay, playlists, onAddToPl
           )}
         >
           <div className="col-span-1 font-mono text-xs text-cyber-blue/50" onClick={() => onPlay(track)}>{idx + 1}</div>
-          <div className="col-span-4 flex items-center gap-3" onClick={() => onPlay(track)}>
-            <img src={track.cover} alt="" className="w-8 h-8 rounded-sm object-cover border border-cyber-blue/20" referrerPolicy="no-referrer" />
-            <div>
-              <p className="text-sm font-bold leading-none">{track.title}</p>
-              <p className="text-[10px] text-cyber-text/50 mt-1">{track.album}</p>
+          <div className="col-span-7 sm:col-span-4 flex items-center gap-3" onClick={() => onPlay(track)}>
+            <img src={track.cover} alt="" className="w-8 h-8 rounded-sm object-cover border border-cyber-blue/20 flex-shrink-0" referrerPolicy="no-referrer" />
+            <div className="overflow-hidden">
+              <p className="text-sm font-bold leading-none truncate">{track.title}</p>
+              <p className="text-[10px] text-cyber-text/50 mt-1 truncate">
+                {track.album} <span className="sm:hidden text-cyber-blue/70 font-mono">• {track.artist}</span>
+              </p>
             </div>
           </div>
-          <div className="col-span-3 text-xs" onClick={() => onPlay(track)}>{track.artist}</div>
-          <div className="col-span-2 flex items-center gap-2 text-[10px] font-mono" onClick={() => onPlay(track)}>
+          <div className="col-span-3 text-xs hidden sm:block truncate" onClick={() => onPlay(track)}>{track.artist}</div>
+          <div className="col-span-2 flex items-center gap-2 text-[10px] font-mono hidden md:flex" onClick={() => onPlay(track)}>
             {track.origin === 'Local' ? <HardDrive size={12} className="text-cyber-blue" /> : <Globe size={12} className="text-cyber-pink" />}
             <span className={track.origin === 'Local' ? "text-cyber-blue" : "text-cyber-pink"}>{track.origin}</span>
           </div>
-          <div className="col-span-2 text-right flex justify-end gap-2 relative">
+          <div className="col-span-4 sm:col-span-2 text-right flex justify-end gap-1 sm:gap-2 relative">
             {onAddToPlaylist && playlists && (
               <div className="relative">
                 <button 

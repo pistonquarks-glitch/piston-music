@@ -154,40 +154,42 @@ export function Browser({
       className="h-full flex flex-col gap-4"
     >
       {/* Navigation Bar */}
-      <div className="flex items-center gap-2 bg-cyber-gray/50 p-2 rounded-lg border border-cyber-blue/20 z-50">
-        <div className="flex gap-1">
-          <button 
-            onClick={goBack} 
-            disabled={historyIndex === 0}
-            className={cn("p-2 rounded transition-colors", historyIndex === 0 ? "text-cyber-text/10" : "text-cyber-blue hover:bg-white/5")}
-          >
-            <ArrowLeft size={16} />
-          </button>
-          <button 
-            onClick={goForward} 
-            disabled={historyIndex === history.length - 1}
-            className={cn("p-2 rounded transition-colors", historyIndex === history.length - 1 ? "text-cyber-text/10" : "text-cyber-blue hover:bg-white/5")}
-          >
-            <ArrowRight size={16} />
-          </button>
-          <button className="p-2 hover:bg-white/5 rounded text-cyber-blue" onClick={onNavigate}><RotateCcw size={16} /></button>
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-cyber-gray/50 p-2 rounded-lg border border-cyber-blue/20 z-50">
+        <div className="flex items-center gap-2 flex-1">
+          <div className="flex gap-0.5 sm:gap-1">
+            <button 
+              onClick={goBack} 
+              disabled={historyIndex === 0}
+              className={cn("p-1.5 sm:p-2 rounded transition-colors", historyIndex === 0 ? "text-cyber-text/10" : "text-cyber-blue hover:bg-white/5")}
+            >
+              <ArrowLeft size={16} />
+            </button>
+            <button 
+              onClick={goForward} 
+              disabled={historyIndex === history.length - 1}
+              className={cn("p-1.5 sm:p-2 rounded transition-colors", historyIndex === history.length - 1 ? "text-cyber-text/10" : "text-cyber-blue hover:bg-white/5")}
+            >
+              <ArrowRight size={16} />
+            </button>
+            <button className="p-1.5 sm:p-2 hover:bg-white/5 rounded text-cyber-blue" onClick={onNavigate}><RotateCcw size={16} /></button>
+          </div>
+          <div className="flex-1 relative">
+            <input 
+              type="text" 
+              value={url}
+              onChange={(e) => onUrlChange(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && onNavigate()}
+              placeholder="ENTER NEURAL LINK (URL)..."
+              className="w-full bg-black/40 border border-cyber-blue/10 rounded px-3 py-1 text-xs font-mono focus:outline-none focus:border-cyber-blue text-cyber-blue"
+            />
+          </div>
         </div>
-        <div className="flex-1 relative">
-          <input 
-            type="text" 
-            value={url}
-            onChange={(e) => onUrlChange(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && onNavigate()}
-            placeholder="ENTER NEURAL LINK (URL)..."
-            className="w-full bg-black/40 border border-cyber-blue/10 rounded px-4 py-1 text-xs font-mono focus:outline-none focus:border-cyber-blue text-cyber-blue"
-          />
-        </div>
-        <div className="flex gap-1 relative">
+        <div className="flex gap-1 justify-end items-center relative flex-shrink-0">
           {/* Main Download Button */}
           <button 
             onClick={() => setShowDownloadDropdown(!showDownloadDropdown)}
             className={cn(
-              "flex items-center gap-2 px-4 py-2 rounded font-black text-[10px] uppercase tracking-tighter transition-all border-2",
+              "flex items-center gap-2 px-3 sm:px-4 py-2 rounded font-black text-[10px] uppercase tracking-tighter transition-all border-2",
               isMediaAvailable 
                 ? "bg-cyber-blue text-black border-cyber-blue shadow-[0_0_15px_rgba(0,242,255,0.4)] hover:bg-white" 
                 : "bg-cyber-gray/50 text-cyber-text/30 border-cyber-blue/10 cursor-not-allowed"
@@ -195,7 +197,7 @@ export function Browser({
             disabled={!isMediaAvailable}
           >
             <Download size={14} />
-            <span>{t.download}</span>
+            <span className="hidden xs:inline">{t.download}</span>
           </button>
 
           {/* Download Dropdown */}
@@ -306,7 +308,7 @@ export function Browser({
             title={t.openTab}
           >
             <ExternalLink size={14} />
-            <span className="text-[10px] font-bold uppercase">{t.openTab}</span>
+            <span className="text-[10px] font-bold uppercase hidden sm:inline">{t.openTab}</span>
           </a>
           <a 
             href={currentUrl} 

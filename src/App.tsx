@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { 
-  Search, Settings, Activity, Zap, Sliders, X
+  Search, Settings, Activity, Zap, Sliders, X, Menu
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from './lib/utils';
@@ -32,6 +32,7 @@ export default function App() {
     return localStorage.getItem('piston_server_url') || '';
   });
   const [isAutonomous, setIsAutonomous] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   
   const t = {
     EN: {
@@ -718,26 +719,34 @@ export default function App() {
   return (
     <div className="h-screen w-screen flex flex-col bg-cyber-bg text-cyber-text font-sans selection:bg-cyber-blue selection:text-cyber-bg">
       <div className="scanline" />
-      <header className="h-16 border-b border-cyber-blue/30 flex items-center justify-between px-6 bg-black/50 backdrop-blur-md z-30">
-        <div className="flex items-center gap-3">
+      <header className="h-16 border-b border-cyber-blue/30 flex items-center justify-between px-4 md:px-6 bg-black/50 backdrop-blur-md z-30">
+        <div className="flex items-center gap-2 md:gap-3">
+          {/* Mobile Sidebar Toggle Button */}
+          <button 
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            className="md:hidden p-2 text-cyber-blue hover:bg-cyber-blue/10 rounded transition-all flex items-center justify-center"
+            title="Toggle Sidebar"
+          >
+            <Menu size={20} />
+          </button>
           <div className="w-10 h-10 bg-cyber-blue rounded-sm flex items-center justify-center shadow-[0_0_15px_rgba(0,242,255,0.5)]">
             <Zap className="text-black fill-black" size={24} />
           </div>
           <div>
-            <h1 className="text-xl font-black tracking-tighter cyber-glow-text">PISTON MUSIC</h1>
-            <p className="text-[10px] font-mono text-cyber-blue/70 uppercase tracking-widest">Universal Command Center v1.1</p>
+            <h1 className="text-lg md:text-xl font-black tracking-tighter cyber-glow-text">PISTON MUSIC</h1>
+            <p className="text-[9px] md:text-[10px] font-mono text-cyber-blue/70 uppercase tracking-widest">Universal Command Center v1.1</p>
           </div>
         </div>
-        <nav className="flex gap-6">
+        <nav className="flex gap-4 md:gap-6">
           <button onClick={() => setActiveTab('library')} className={cn("text-xs font-mono uppercase tracking-widest transition-all hover:text-cyber-blue", activeTab === 'library' ? "text-cyber-blue border-b-2 border-cyber-blue pb-1" : "text-cyber-text/50")}>{t.library}</button>
           <button onClick={() => setActiveTab('browser')} className={cn("text-xs font-mono uppercase tracking-widest transition-all hover:text-cyber-blue", activeTab === 'browser' ? "text-cyber-blue border-b-2 border-cyber-blue pb-1" : "text-cyber-text/50")}>{t.browser}</button>
         </nav>
-        <div className="flex items-center gap-4">
-          <div className="flex items-center bg-cyber-gray/50 rounded-full p-1 border border-cyber-blue/20">
+        <div className="flex items-center gap-2 md:gap-4">
+          <div className="flex items-center bg-cyber-gray/50 rounded-full p-0.5 md:p-1 border border-cyber-blue/20">
             <button 
               onClick={() => setLanguage('EN')}
               className={cn(
-                "px-3 py-1 rounded-full text-[10px] font-bold transition-all",
+                "px-2 md:px-3 py-1 rounded-full text-[9px] md:text-[10px] font-bold transition-all",
                 language === 'EN' ? "bg-cyber-blue text-black" : "text-cyber-blue/50 hover:text-cyber-blue"
               )}
             >
@@ -746,7 +755,7 @@ export default function App() {
             <button 
               onClick={() => setLanguage('ES')}
               className={cn(
-                "px-3 py-1 rounded-full text-[10px] font-bold transition-all",
+                "px-2 md:px-3 py-1 rounded-full text-[9px] md:text-[10px] font-bold transition-all",
                 language === 'ES' ? "bg-cyber-blue text-black" : "text-cyber-blue/50 hover:text-cyber-blue"
               )}
             >
@@ -754,8 +763,8 @@ export default function App() {
             </button>
           </div>
           <button onClick={() => setShowEqualizer(!showEqualizer)} className={cn("p-2 rounded transition-all", showEqualizer ? "bg-cyber-blue text-black" : "text-cyber-blue hover:bg-cyber-blue/10")}><Sliders size={18} /></button>
-          <div className="flex items-center gap-2 text-[10px] font-mono">
-            <div className={cn("w-2 h-2 rounded-full", isAutonomous ? "bg-cyber-pink animate-pulse" : "bg-cyber-blue animate-pulse")} />
+          <div className="flex items-center gap-1.5 md:gap-2 text-[9px] md:text-[10px] font-mono">
+            <div className={cn("w-1.5 h-1.5 md:w-2 md:h-2 rounded-full", isAutonomous ? "bg-cyber-pink animate-pulse" : "bg-cyber-blue animate-pulse")} />
             <span className={isAutonomous ? "text-cyber-pink" : "text-cyber-blue"}>
               {isAutonomous ? "AUTÓNOMO" : "CONECTADO"}
             </span>
@@ -773,7 +782,16 @@ export default function App() {
         </div>
       </header>
       <main className="flex-1 flex overflow-hidden">
-        <Sidebar playlists={playlists} selectedPlaylistId={selectedPlaylistId} activeTab={activeTab} onSelectPlaylist={(id) => { setSelectedPlaylistId(id); setActiveTab('playlist'); }} onCreatePlaylist={createPlaylist} library={library} />
+        <Sidebar 
+          playlists={playlists} 
+          selectedPlaylistId={selectedPlaylistId} 
+          activeTab={activeTab} 
+          onSelectPlaylist={(id) => { setSelectedPlaylistId(id); setActiveTab('playlist'); }} 
+          onCreatePlaylist={createPlaylist} 
+          library={library}
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
+        />
         <div className="flex-1 overflow-y-auto p-8 relative">
           <AnimatePresence mode="wait">
             {activeTab === 'library' && (
